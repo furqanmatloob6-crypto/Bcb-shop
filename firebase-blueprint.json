@@ -1,0 +1,382 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private shopkeeper profile and shop metadata owned strictly by the authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the shop owner."
+        },
+        "shopName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Display name of the butcher shop in Urdu."
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Owner email address (PII, restricted to owner only)."
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 25,
+          "pattern": "^$|^[0-9+\\-\\s]{7,25}$",
+          "description": "Optional shop contact phone number (PII, restricted to owner only)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": ["ownerId", "shopName", "email", "phone", "createdAt", "updatedAt"]
+    },
+    "DailyRates": {
+      "title": "DailyRates",
+      "description": "Today's per-KG meat selling rates in PKR for the shop.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "chicken": {
+          "type": "number",
+          "description": "Chicken rate per KG in PKR (0 to 50000)."
+        },
+        "boneless": {
+          "type": "number",
+          "description": "Boneless chicken rate per KG in PKR (0 to 50000)."
+        },
+        "beef": {
+          "type": "number",
+          "description": "Beef rate per KG in PKR (0 to 50000)."
+        },
+        "qeema": {
+          "type": "number",
+          "description": "Beef mince (Qeema) rate per KG in PKR (0 to 50000)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "chicken", "boneless", "beef", "qeema", "updatedAt"]
+    },
+    "Bill": {
+      "title": "Bill",
+      "description": "A single meat sale bill recorded via cash or customer credit (Udhaar).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["chicken", "boneless", "beef", "qeema"]
+        },
+        "weightGrams": {
+          "type": "number",
+          "description": "Weight sold in grams (1 to 500000)."
+        },
+        "ratePerKg": {
+          "type": "number",
+          "description": "Applied rate per KG in PKR (1 to 50000)."
+        },
+        "totalAmount": {
+          "type": "number",
+          "description": "Total bill amount in PKR (1 to 50000000)."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["cash", "credit"]
+        },
+        "customerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^$|^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "dateKey": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "category", "weightGrams", "ratePerKg", "totalAmount", "paymentMethod", "customerId", "customerName", "dateKey", "note", "createdAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Regular customer credit (Udhaar) ledger account owned strictly by the shopkeeper.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 25,
+          "pattern": "^$|^[0-9+\\-\\s]{7,25}$"
+        },
+        "balance": {
+          "type": "number",
+          "description": "Pending Udhaar balance in PKR (0 to 100000000)."
+        },
+        "totalCreditGiven": {
+          "type": "number",
+          "description": "Cumulative credit given in PKR."
+        },
+        "totalPaid": {
+          "type": "number",
+          "description": "Cumulative payments received in PKR."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "name", "phone", "balance", "totalCreditGiven", "totalPaid", "createdAt", "updatedAt"]
+    },
+    "LedgerTransaction": {
+      "title": "LedgerTransaction",
+      "description": "Credit or payment entry in a customer's Udhaar ledger.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["credit", "payment"]
+        },
+        "amount": {
+          "type": "number",
+          "description": "Transaction amount in PKR (1 to 100000000)."
+        },
+        "billId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^$|^[a-zA-Z0-9_\\-]+$"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "dateKey": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "customerId", "type", "amount", "billId", "note", "dateKey", "createdAt"]
+    },
+    "StockPurchase": {
+      "title": "StockPurchase",
+      "description": "Wholesale Mandi stock purchase entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["chicken", "boneless", "beef", "qeema"]
+        },
+        "supplierName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "weightGrams": {
+          "type": "number",
+          "description": "Purchased weight in grams (1 to 5000000)."
+        },
+        "ratePerKg": {
+          "type": "number",
+          "description": "Wholesale rate per KG in PKR (1 to 50000)."
+        },
+        "totalCost": {
+          "type": "number",
+          "description": "Total purchase cost in PKR (1 to 100000000)."
+        },
+        "dateKey": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "category", "supplierName", "weightGrams", "ratePerKg", "totalCost", "dateKey", "note", "createdAt"]
+    },
+    "Wastage": {
+      "title": "Wastage",
+      "description": "Cleaning wastage and scrap weight record.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["chicken", "boneless", "beef", "qeema"]
+        },
+        "reason": {
+          "type": "string",
+          "enum": ["cleaning", "bones", "skin", "spoilage", "other"]
+        },
+        "weightGrams": {
+          "type": "number",
+          "description": "Wastage weight in grams (1 to 500000)."
+        },
+        "estimatedLoss": {
+          "type": "number",
+          "description": "Estimated monetary loss in PKR (0 to 50000000)."
+        },
+        "dateKey": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "category", "reason", "weightGrams", "estimatedLoss", "dateKey", "note", "createdAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Daily shop operating expense (ice, bags, electricity, staff wages, rent).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["ice", "bags", "electricity", "wages", "rent", "other"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "amount": {
+          "type": "number",
+          "description": "Expense amount in PKR (1 to 50000000)."
+        },
+        "dateKey": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "category", "title", "amount", "dateKey", "note", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Shopkeeper profile document (PII restricted strictly to owner)."
+    },
+    "/users/{userId}/rates/{rateId}": {
+      "schema": { "$ref": "#/entities/DailyRates" },
+      "description": "Daily per-KG meat selling rates document (rateId = 'today')."
+    },
+    "/users/{userId}/bills/{billId}": {
+      "schema": { "$ref": "#/entities/Bill" },
+      "description": "Sales bills created via quick billing."
+    },
+    "/users/{userId}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Regular customer Udhaar ledger accounts (PII restricted strictly to owner)."
+    },
+    "/users/{userId}/customers/{customerId}/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/LedgerTransaction" },
+      "description": "Credit and payment history entries for a customer."
+    },
+    "/users/{userId}/purchases/{purchaseId}": {
+      "schema": { "$ref": "#/entities/StockPurchase" },
+      "description": "Wholesale Mandi purchase records."
+    },
+    "/users/{userId}/wastages/{wastageId}": {
+      "schema": { "$ref": "#/entities/Wastage" },
+      "description": "Cleaning wastage and scrap weight records."
+    },
+    "/users/{userId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Daily shop operating expenses."
+    }
+  }
+}

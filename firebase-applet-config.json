@@ -1,0 +1,12 @@
+{
+  "projectId": "trusty-firefly-qtpdm",
+  "appId": "1:772459731338:web:ec221e1edf573353f71073",
+  "apiKey": "AIzaSyBE3GURHJflBDCvYmI5NjY42xCe_e5L4wY",
+  "authDomain": "trusty-firefly-qtpdm.firebaseapp.com",
+  "firestoreDatabaseId": "ai-studio-1c1cbebd-e6ad-4cc9-8aad-0a44401b50f9",
+  "storageBucket": "trusty-firefly-qtpdm.firebasestorage.app",
+  "messagingSenderId": "772459731338",
+  "measurementId": "",
+  "oAuthClientId": "772459731338-b7an0f42ntofb6bijpc3eu92deprb1vd.apps.googleusercontent.com",
+  "recaptchaSiteKey": ""
+}

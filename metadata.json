@@ -1,0 +1,6 @@
+{
+  "name": "حلال گوشت حساب",
+  "description": "پاکستان میں مقامی چکن اور بیف گوشت کی دکان کے لیے روزانہ بلنگ، ادھار کھاتہ، منڈی خریداری اور اخراجات کا اردو حساب ایپ۔",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

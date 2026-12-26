@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-display: "Noto Nastaliq Urdu", "Noto Sans Arabic", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-emerald-brand: #373E02;
+  --color-emerald-brand-dark: #2A3002;
+  --color-emerald-soft: #F3F4EA;
+  --color-gold-accent: #D4AF37;
+  --color-gold-soft: #FAF5E0;
+  --color-canvas: #F7F7F2;
+  --color-ink: #1A1D08;
+  --color-muted: #52563E;
+  --color-line: #E2E4D8;
+  --color-danger: #B91C1C;
+  --color-danger-soft: #FEF2F2;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html[dir="ltr"] {
+    font-family: "DM Sans", "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
+  }
+
+  html[dir="ltr"] .font-brand {
+    font-family: "DM Sans", system-ui, sans-serif;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+}
+
+.font-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.font-brand {
+  font-family: var(--font-display);
+  line-height: 2;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
