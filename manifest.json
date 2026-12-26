@@ -1,0 +1,51 @@
+{
+  "background_color": "#ffffff",
+  "description": "THE BCB SHOP • Bismillah Chicken &amp; Beef Shop daily billing, Udhaar Khata, Mandi Purchase, and expenses manager.",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "BCB-manager",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "BCB Shop",
+  "start_url": "/",
+  "theme_color": "#373E02",
+  "icons": [
+    {
+      "src": "https://furqanmatloob6-crypto.github.io/icon.svg",
+      "type": "image/svg+xml",
+      "isSquare": false,
+      "isPng": false,
+      "isWebp": false,
+      "isJpg": false,
+      "width": 0,
+      "is512x512": false,
+      "is256x256": false,
+      "is192x192": false
+    },
+    {
+      "src": "https://furqanmatloob6-crypto.github.io/favicon.png",
+      "type": "image/png",
+      "sizes": "64x64",
+      "isSquare": true,
+      "isPng": true,
+      "isWebp": false,
+      "isJpg": false,
+      "width": 64,
+      "is512x512": false,
+      "is256x256": false,
+      "is192x192": false
+    },
+    {
+      "src": "https://furqanmatloob6-crypto.github.io/apple-touch-icon.png",
+      "sizes": "180x180",
+      "isSquare": true,
+      "isPng": true,
+      "isWebp": false,
+      "isJpg": false,
+      "width": 180,
+      "is512x512": false,
+      "is256x256": false,
+      "is192x192": false
+    }
+  ]
+}
